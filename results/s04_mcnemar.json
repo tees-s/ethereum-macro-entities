@@ -1,0 +1,10 @@
+{
+  "b_dbscan_only": 22,
+  "c_threshold_only": 61,
+  "both": 39,
+  "neither": 49569,
+  "exact_mcnemar_p": 2.1806574627155318e-05,
+  "odds_ratio_b_over_c": 0.36065573770491804,
+  "cohens_g": 0.23493975903614456,
+  "cohens_kappa": 0.48368469355042454
+}

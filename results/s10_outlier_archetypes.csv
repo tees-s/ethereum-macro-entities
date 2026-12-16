@@ -1,0 +1,5 @@
+archetype,n,median_tx,median_total_eth,median_gas_gwei,both_windows
+high frequency only,7,541.0,4.087749925935057,1.5921568406187905,5
+high gas bid,15,2.0,6.812367614e-06,123.809523809,7
+high volume,27,2.0,1000.0,0.6928760971296297,10
+high volume + high frequency,12,394.5,1519.20842392,2.406700255756241,11

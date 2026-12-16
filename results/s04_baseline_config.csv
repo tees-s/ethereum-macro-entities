@@ -1,0 +1,7 @@
+method,configuration
+Isolation Forest,"n_estimators=100, max_samples=auto(256), contamination=0.002, random_state=42"
+LOF,"n_neighbors=20, metric=euclidean, contamination=0.002"
+HDBSCAN,"min_cluster_size=15, min_samples=5, metric=euclidean, cluster_selection_method=eom"
+One-Class SVM,"kernel=rbf, gamma=scale, nu=0.002, fitted on 10,000 random entities (seed 42)"
+Autoencoder,"MLP 6-16-3-16-6, ReLU, Adam, early_stopping, max_iter=300, random_state=42; top 0.2% reconstruction error"
+1-D volume threshold,total_sent_eth > 99.8th percentile

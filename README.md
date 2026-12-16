@@ -1,0 +1,89 @@
+# Macro-entities on the Ethereum blockchain
+
+Code, data and results for the manuscript
+
+> T. Saengsri and W. Jaidee, "Characterizing Macro-Entities on the Ethereum Blockchain: Behavioral Anomaly Detection via Unsupervised Density and Tree-based Mining," manuscript under review.
+
+The analysis aggregates 100,000 Ethereum transactions into six behavioral features for each of the 49,691 sending addresses. It flags extreme senders with DBSCAN, choosing ε with the Kneedle method, and compares the result with Isolation Forest, LOF, HDBSCAN, One-Class SVM, an autoencoder and a one-dimensional volume threshold. Every number in the manuscript is read from the files in `results/`, and every file there is produced by one of the scripts in `code/`.
+
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `data/eth_transactions_2025Q3_100k.csv` | The transaction sample (100,000 rows) |
+| `data/tx_hashes.txt` | The 100,000 transaction hashes, one per line |
+| `code/` | Analysis scripts `s01` … `s11` and the shared helpers in `common.py` |
+| `results/` | All result tables (CSV/JSON) and figures; `results/SUMMARY.md` collects them in one page |
+| `results/s02_entity_features.csv` | The derived sender-level feature matrix |
+
+## Data
+
+Source: Google BigQuery public table `bigquery-public-data.crypto_ethereum.transactions`, queried through Kaggle's BigQuery integration on 25 July 2025. The query returned 100,000 rows, the row limit set for the extraction. The SQL text was not retained, so the sample is documented by its content instead.
+
+| Window | Date (UTC) | Time span (UTC) | Blocks | Transactions | Senders |
+|---|---|---|---|---|---|
+| W1 | 16 Apr 2025 | 00:00:11–23:59:23 | 22,277,826–22,284,993 | 33,141 | 19,495 |
+| W2 | 25 Jul 2025 | 07:23:35–08:49:11 | 22,994,651–22,995,075 | 66,859 | 31,296 |
+
+About 2.8% of the on-chain transactions in the W1 block span and 66% of those in W2 are in the sample (`s01`). 1,100 senders appear in both windows. 300 randomly drawn transactions were checked against a public Ethereum JSON-RPC node, and all fields matched (`results/s01_verification_sample.csv`).
+
+Columns of the CSV:
+
+| Column | Meaning |
+|---|---|
+| `hash` | Transaction hash |
+| `block_timestamp` | Block time, UTC |
+| `from_address` | Sender |
+| `to_address` | Receiver; empty for the 63 contract creations |
+| `value` | Transferred value in wei |
+| `gas` | Gas limit |
+| `gas_price` | Gas price in wei |
+
+To re-extract the sample, select these columns from the BigQuery table for the hashes in `data/tx_hashes.txt`, restricting `block_timestamp` to the two dates above.
+
+## Running the analysis
+
+Tested with Python 3.12.4 on Windows, on a 4-core machine with 8 GB of memory.
+
+```
+pip install -r requirements.txt
+cd code
+python s01_data_integrity.py
+...
+```
+
+Run the scripts in the order below, because later scripts read the outputs of earlier ones. `s01` and `s06` query a public Ethereum node and need internet access. `s03`, `s03b` and `s04d` are the slowest steps. DBSCAN on all senders is computed exactly with a memory-light method (`common.DBSCANFromTree`): it cuts the single-linkage tree of the mutual-reachability graph at ε and attaches border points to their nearest core point. A standard implementation would need about 19 GB for the ε-neighborhoods. `s03` checks the method against scikit-learn's DBSCAN on random subsets, and the labels are identical (`results/s03_validation_vs_sklearn.csv`).
+
+| Order | Script | What it produces | Used in the manuscript |
+|---|---|---|---|
+| 1 | `s01_data_integrity.py` | Integrity checks, RPC verification, block ranges, coverage | TABLE I, Sec. II-A |
+| 2 | `s02_descriptives_vif.py` | Sender features, descriptive statistics, VIF, Spearman correlations | TABLE III, Fig. 2 |
+| 3 | `s03_dbscan.py` | Kneedle ε for each min_samples, (min_samples, ε) grid, reference labels, validation | TABLE IV, Figs. 3–4 |
+| 4 | `s03b_minsamples_stability.py` | Stability of the noise set on random halves of the senders | TABLE IV |
+| 5 | `s03c_neighbour_count.py` | Size of the ε-neighborhoods at the reference setting | Sec. II-D |
+| 6 | `s03d_ms_core.py` | Overlap of the noise sets across min_samples | Sec. III-B |
+| 7 | `s04_baselines.py` | Alternative detectors, agreement, McNemar test, Isolation Forest sensitivity | TABLES II and VI, Sec. III-D |
+| 8 | `s04b_baseline_sensitivity.py` | LOF and HDBSCAN parameter sensitivity | Sec. III-D |
+| 9 | `s04c_lof_dedup.py` | LOF after removing duplicate feature vectors | Sec. III-D |
+| 10 | `s04d_partition_quality.py` | Silhouette, DBI and CH of each method's flagged/unflagged split | TABLE VI |
+| 11 | `s05_stability.py` | Transformations, ablation, subsampling, temporal stability | TABLE VII, Sec. III-E |
+| 12 | `s05b_graph_features.py` | Degree and PageRank features | TABLE VII |
+| 13 | `s06_entity_sheet.py` | Verification sheet of flagged senders (account type, nonce) | Sec. II-E, III-F |
+| 14 | `s07_dbcv.py` | DBCV of the reference partition | Sec. III-B |
+| 15 | `s08_profiles_figures.py` | Outliers vs. other senders | TABLE V |
+| 16 | `s10_archetypes.py` | Descriptive archetypes of the outliers | Sec. III-C, TABLE VIII |
+| 17 | `s05c_gasnorm_archetypes.py` | Archetypes kept under hourly gas-price normalization | Sec. III-E |
+| 18 | `s11_paper_figures.py` | Figures 1–5 | Figs. 1–5 |
+| 19 | `s09_summary.py` | `results/SUMMARY.md` | – |
+
+`results/s03_knn_distances.npy` is not stored in the repository because `s03` regenerates it; `s11` needs it for Fig. 3.
+
+The verification sheet with the two annotators' Etherscan labels will be added to `results/` once annotation is complete.
+
+## Notes on comments in the code
+
+Some comments refer to the review of the manuscript. "Reviewer A" and "Reviewer B" mark the review comment a script responds to. "v5" means the previous version of the manuscript. `s03` reproduces that version's setting, which used only the first 10,000 senders (`results/s03_original_first10k_reproduction.csv`), and `s04` keeps its >100 ETH grouping rule for comparison. Both are reported so that the corrections made in the current version can be checked.
+
+## License
+
+Code: MIT License (see `LICENSE`). Results and derived data (`results/`, `data/tx_hashes.txt`): CC BY 4.0. The transaction extract in `data/` is public Ethereum mainnet data obtained from the BigQuery public dataset `bigquery-public-data.crypto_ethereum`. It is redistributed here for reproducibility, and its use remains subject to the terms of that source.

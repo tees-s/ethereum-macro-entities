@@ -1,0 +1,15 @@
+,0
+window_1,2025-04-16
+window_2,2025-07-25
+entities_w1,19495
+entities_w2,31296
+noise_w1,76
+noise_w2,68
+entities_in_both,1100
+flagged_w1_among_common,44
+flagged_w2_among_common,34
+flagged_in_both,18
+jaccard_common,0.3
+reference_outliers_active_in_both,33
+of_which_flagged_w1,23
+of_which_flagged_w2,25

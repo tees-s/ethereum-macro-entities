@@ -1,0 +1,70 @@
+{
+  "profile": {
+    "rows": 100000,
+    "duplicate_hashes": 0,
+    "value_parse_failures": 0,
+    "contract_creations(to_address null)": 63,
+    "zero_value_tx_share": 0.50839,
+    "unique_senders": 49691,
+    "unique_receivers": 25346
+  },
+  "windows": [
+    {
+      "window": "2025-04-16",
+      "tx": 33141,
+      "first_utc": "2025-04-16 00:00:11+00:00",
+      "last_utc": "2025-04-16 23:59:23+00:00",
+      "first_hash": "0x030bb851237ddd0e7135b885bd2c3d8b0cac18e33df51489225c666d85b2230c",
+      "last_hash": "0xf24f5cf603dabf2ae5f71deb2e8120e3cffd12f77999c5f512d16c8919124c75",
+      "senders": 19495,
+      "tx_per_hour_min": 550,
+      "tx_per_hour_max": 4439,
+      "hours_covered": 24,
+      "first_block": 22277826,
+      "last_block": 22284993,
+      "n_blocks_spanned": 7168
+    },
+    {
+      "window": "2025-07-25",
+      "tx": 66859,
+      "first_utc": "2025-07-25 07:23:35+00:00",
+      "last_utc": "2025-07-25 08:49:11+00:00",
+      "first_hash": "0x476c79378ae0b8056f30f22f6f4fb6137f0534d77f1ce8335f99b4eb6c8ea846",
+      "last_hash": "0x6ab113bf10fb51e204d1ad4bfbc77bffef986d79c0b6aba826f575e174967260",
+      "senders": 31296,
+      "tx_per_hour_min": 12689,
+      "tx_per_hour_max": 54170,
+      "hours_covered": 2,
+      "first_block": 22994651,
+      "last_block": 22995075,
+      "n_blocks_spanned": 425
+    }
+  ],
+  "verification_summary": {
+    "from_ok": "300/300",
+    "to_ok": "300/300",
+    "value_ok": "300/300",
+    "gas_ok": "300/300",
+    "gas_price_ok": "300/300",
+    "timestamp_ok": "300/300",
+    "found": "300/300"
+  },
+  "coverage": [
+    {
+      "window": "2025-04-16",
+      "count_mode": "120 evenly spaced blocks",
+      "blocks_counted": 120,
+      "onchain_tx_in_span(est)": 1178419,
+      "tx_in_dataset": 33141,
+      "coverage_share": 0.0281232688673097
+    },
+    {
+      "window": "2025-07-25",
+      "count_mode": "all blocks",
+      "blocks_counted": 425,
+      "onchain_tx_in_span(est)": 101292,
+      "tx_in_dataset": 66859,
+      "coverage_share": 0.6600619989732655
+    }
+  ]
+}

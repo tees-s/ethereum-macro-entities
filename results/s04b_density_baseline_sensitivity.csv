@@ -1,0 +1,15 @@
+method,setting,regime,n_flagged,overlap,precision,recall,f1,jaccard,kappa
+LOF,n_neighbors=20,native (contamination=0.002),100,0,0.0,0.0,,0.0,-0.0015272811852966367
+LOF,n_neighbors=20,matched (top-k),61,0,0.0,0.0,,0.0,-0.0012290953052188443
+LOF,n_neighbors=50,native (contamination=0.002),100,0,0.0,0.0,,0.0,-0.0015272811852966367
+LOF,n_neighbors=50,matched (top-k),61,0,0.0,0.0,,0.0,-0.0012290953052188443
+LOF,n_neighbors=100,native (contamination=0.002),100,0,0.0,0.0,,0.0,-0.0015272811852966367
+LOF,n_neighbors=100,matched (top-k),61,0,0.0,0.0,,0.0,-0.0012290953052188443
+LOF,n_neighbors=200,native (contamination=0.002),100,0,0.0,0.0,,0.0,-0.0015272811852966367
+LOF,n_neighbors=200,matched (top-k),61,0,0.0,0.0,,0.0,-0.0012290953052188443
+LOF,n_neighbors=500,native (contamination=0.002),100,0,0.0,0.0,,0.0,-0.0015272811852966367
+LOF,n_neighbors=500,matched (top-k),61,0,0.0,0.0,,0.0,-0.0012290953052188443
+HDBSCAN,"min_cluster_size=15, min_samples=5",native (noise label; clusters=975),15444,61,0.003949753949753949,1.0,0.007868429538858432,0.003949753949753949,0.005436210074375121
+HDBSCAN,"min_cluster_size=100, min_samples=5",native (noise label; clusters=123),14845,52,0.0035028629168070056,0.8524590163934426,0.0069770562189722255,0.0035007405412683453,0.004543038884225919
+HDBSCAN,"min_cluster_size=500, min_samples=5",native (noise label; clusters=22),11498,52,0.004522525656635937,0.8524590163934426,0.008997318107102692,0.004518988441818024,0.00657114992626163
+HDBSCAN,"min_cluster_size=1000, min_samples=5",native (noise label; clusters=11),11744,52,0.0044277929155313355,0.8524590163934426,0.008809826344769166,0.004424402280268867,0.0063829302159084745

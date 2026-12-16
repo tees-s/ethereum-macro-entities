@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+results/*_log.txt
+results/*.npy
+results/s06_entity_verification_sheet.*

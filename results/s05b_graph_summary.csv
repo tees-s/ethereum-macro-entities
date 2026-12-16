@@ -1,0 +1,10 @@
+,0
+graph_nodes,67600.0
+graph_edges_distinct,70480.0
+senders_with_in_degree_gt0,7436.0
+outliers_in_top1pct_pagerank,8.0
+outliers_with_in_degree_gt0,30.0
+median_out_degree_outliers,2.0
+median_out_degree_others,1.0
+mwu_p_pagerank,2.92991599584447e-16
+spearman_outdeg_txcount,0.759779972140042
