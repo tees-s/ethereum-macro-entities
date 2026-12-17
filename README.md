@@ -18,7 +18,7 @@ The analysis aggregates 100,000 Ethereum transactions into six behavioral featur
 
 ## Data
 
-Source: Google BigQuery public table `bigquery-public-data.crypto_ethereum.transactions`, queried through Kaggle's BigQuery integration on 25 July 2025. The query returned 100,000 rows, the row limit set for the extraction. The SQL text was not retained, so the sample is documented by its content instead.
+Source: Google BigQuery public table `bigquery-public-data.crypto_ethereum.transactions`, which is produced by the open-source [Ethereum ETL](https://github.com/blockchain-etl/ethereum-etl) software. The file was downloaded as a CSV from the table's [Kaggle listing](https://www.kaggle.com/datasets/bigquery/ethereum-blockchain) on 25 July 2025, limited to 100,000 rows. No query or sampling rule is available for this download, so the sample is documented by its content instead.
 
 | Window | Date (UTC) | Time span (UTC) | Blocks | Transactions | Senders |
 |---|---|---|---|---|---|
