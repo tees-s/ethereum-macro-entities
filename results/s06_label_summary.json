@@ -1,0 +1,55 @@
+{
+  "n_outliers": 61,
+  "n_rows_filled": 61,
+  "recorded_on": "17/12/2026",
+  "n_labeled": 35,
+  "counts": {
+    "centralized exchange": 22,
+    "DeFi protocol or router": 0,
+    "market maker or trading firm": 0,
+    "other labeled service": 13,
+    "unlabeled": 26
+  },
+  "other_by_chip": {
+    "Deposit Address": 6,
+    "MEV Builder": 2,
+    "Bridge": 1,
+    "Phish / Hack": 1,
+    "other name tag or label": 3
+  },
+  "eip7702": {
+    "on_chain": 2,
+    "shown_by_etherscan": 2,
+    "same_accounts": true
+  },
+  "by_archetype": {
+    "high frequency only": {
+      "centralized exchange": 2,
+      "DeFi protocol or router": 0,
+      "market maker or trading firm": 0,
+      "other labeled service": 4,
+      "unlabeled": 1
+    },
+    "high gas bid": {
+      "centralized exchange": 1,
+      "DeFi protocol or router": 0,
+      "market maker or trading firm": 0,
+      "other labeled service": 0,
+      "unlabeled": 14
+    },
+    "high volume": {
+      "centralized exchange": 8,
+      "DeFi protocol or router": 0,
+      "market maker or trading firm": 0,
+      "other labeled service": 8,
+      "unlabeled": 11
+    },
+    "high volume + high frequency": {
+      "centralized exchange": 11,
+      "DeFi protocol or router": 0,
+      "market maker or trading firm": 0,
+      "other labeled service": 1,
+      "unlabeled": 0
+    }
+  }
+}

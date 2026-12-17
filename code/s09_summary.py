@@ -93,9 +93,23 @@ def main():
 
     E = rd("s06_entity_verification_sheet.csv")
     if E is not None:
-        L += ["## 7. Verification worksheet (S06)", "",
-              f"{len(E)} entities (DBSCAN outliers ∪ Isolation Forest outliers). Account type now: "
-              f"{E.account_type_now.value_counts().to_dict()}. Labels must be filled in by two annotators.", ""]
+        L += ["## 7. On-chain check and Etherscan categories (S06, S06c)", "",
+              f"{len(E)} senders (DBSCAN outliers ∪ Isolation Forest outliers), read from the chain on "
+              f"{', '.join(sorted(E.checked_on_utc.astype(str).unique()))} (UTC). Account type: "
+              f"{E.account_type_now.value_counts().to_dict()}.", ""]
+        p = os.path.join(RESULTS, "s06_label_summary.json")
+        if os.path.exists(p):
+            S = json.load(open(p))
+            L += [f"Etherscan page of each of the {S['n_outliers']} DBSCAN outliers recorded by one author on "
+                  f"{S['recorded_on']}: {S['n_labeled']} labeled, {S['counts']['unlabeled']} unlabeled. Categories by the "
+                  "fixed rule in `s06c`; name tags are not redistributed.", "",
+                  md(pd.DataFrame(list(S["counts"].items()), columns=["category", "n"])), "",
+                  "Other labeled services by label chip (descriptive):", "",
+                  md(pd.DataFrame(list(S["other_by_chip"].items()), columns=["label chip", "n"])), "",
+                  "By archetype:", "",
+                  md(pd.DataFrame(S["by_archetype"]).T.rename_axis("archetype").reset_index()), "",
+                  f"EIP-7702 delegation: {S['eip7702']['on_chain']} outliers on chain, {S['eip7702']['shown_by_etherscan']} "
+                  f"shown by Etherscan, same accounts: {S['eip7702']['same_accounts']}.", ""]
     open(os.path.join(RESULTS, "SUMMARY.md"), "w", encoding="utf-8").write("\n".join(L))
     print("written", len(L), "lines")
 

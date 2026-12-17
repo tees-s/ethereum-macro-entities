@@ -1,0 +1,62 @@
+row,from_address,etherscan_url,archetype,category,matched
+1,0x28c6c06298d514db089934071355e5743bf21d60,https://etherscan.io/address/0x28c6c06298d514db089934071355e5743bf21d60,high volume + high frequency,centralized exchange,exchange
+2,0x4976a4a02f38326660d17bf34b431dc6e2eb2327,https://etherscan.io/address/0x4976a4a02f38326660d17bf34b431dc6e2eb2327,high volume + high frequency,centralized exchange,exchange
+3,0x0d30a36eb020822c3fc697e34daa0280e13b33a0,https://etherscan.io/address/0x0d30a36eb020822c3fc697e34daa0280e13b33a0,high volume,unlabeled,
+4,0x7f604d597c15b2e2f60dc645844f68b1d781b752,https://etherscan.io/address/0x7f604d597c15b2e2f60dc645844f68b1d781b752,high volume,centralized exchange,exchange
+5,0xeae7380dd4cef6fbd1144f49e4d1e6964258a4f4,https://etherscan.io/address/0xeae7380dd4cef6fbd1144f49e4d1e6964258a4f4,high volume,other labeled service,
+6,0xa9ac43f5b5e38155a288d1a01d2cbc4478e14573,https://etherscan.io/address/0xa9ac43f5b5e38155a288d1a01d2cbc4478e14573,high volume + high frequency,centralized exchange,exchange
+7,0xdfd5293d8e347dfe59e90efd55b2956a1343963d,https://etherscan.io/address/0xdfd5293d8e347dfe59e90efd55b2956a1343963d,high volume + high frequency,centralized exchange,exchange
+8,0xb5d85cbf7cb3ee0d56b3bb207d5fc4b82f43f511,https://etherscan.io/address/0xb5d85cbf7cb3ee0d56b3bb207d5fc4b82f43f511,high volume + high frequency,centralized exchange,exchange
+9,0xb99a2c4c1c4f1fc27150681b740396f6ce1cbcf5,https://etherscan.io/address/0xb99a2c4c1c4f1fc27150681b740396f6ce1cbcf5,high volume,other labeled service,
+10,0x86c9c15c990fc5c8e4992a2b5833cc3358ba3e5e,https://etherscan.io/address/0x86c9c15c990fc5c8e4992a2b5833cc3358ba3e5e,high volume,unlabeled,
+11,0x0e2ce7c69045b0f5a8b4b7eb0122edeed7e9bd98,https://etherscan.io/address/0x0e2ce7c69045b0f5a8b4b7eb0122edeed7e9bd98,high volume,unlabeled,
+12,0x32d4703e5834f1b474b17dfdb0ac32cc22575145,https://etherscan.io/address/0x32d4703e5834f1b474b17dfdb0ac32cc22575145,high volume,other labeled service,
+13,0x56eddb7aa87536c09ccc2793473599fd21a8b17f,https://etherscan.io/address/0x56eddb7aa87536c09ccc2793473599fd21a8b17f,high volume + high frequency,centralized exchange,exchange
+14,0xa1abfa21f80ecf401bd41365adbb6fef6fefdf09,https://etherscan.io/address/0xa1abfa21f80ecf401bd41365adbb6fef6fefdf09,high volume,centralized exchange,exchange
+15,0x7c78f616428a98fa9c14fef2912c8ad6e7f1f7e6,https://etherscan.io/address/0x7c78f616428a98fa9c14fef2912c8ad6e7f1f7e6,high volume,unlabeled,
+16,0x17e5545b11b468072283cee1f066a059fb0dbf24,https://etherscan.io/address/0x17e5545b11b468072283cee1f066a059fb0dbf24,high volume,centralized exchange,exchange
+17,0x21a31ee1afc51d94c2efccaa2092ad1028285549,https://etherscan.io/address/0x21a31ee1afc51d94c2efccaa2092ad1028285549,high volume + high frequency,centralized exchange,exchange
+18,0xa29e963992597b21bcdcaa969d571984869c4ff5,https://etherscan.io/address/0xa29e963992597b21bcdcaa969d571984869c4ff5,high volume,unlabeled,
+19,0xcd531ae9efcce479654c4926dec5f6209531ca7b,https://etherscan.io/address/0xcd531ae9efcce479654c4926dec5f6209531ca7b,high volume,centralized exchange,exchange
+20,0x9423a107330c15d11df8853c14a7d217ed08bd4f,https://etherscan.io/address/0x9423a107330c15d11df8853c14a7d217ed08bd4f,high volume,other labeled service,
+21,0x46340b20830761efd32832a74d7169b29feb9758,https://etherscan.io/address/0x46340b20830761efd32832a74d7169b29feb9758,high volume + high frequency,centralized exchange,exchange
+22,0x9696f59e4d72e237be84ffd425dcad154bf96976,https://etherscan.io/address/0x9696f59e4d72e237be84ffd425dcad154bf96976,high volume + high frequency,centralized exchange,exchange
+23,0xfb1196989e1325930559db7f041b20f3c0ba9b10,https://etherscan.io/address/0xfb1196989e1325930559db7f041b20f3c0ba9b10,high volume,unlabeled,
+24,0xf982046312092c5a7bd5fddcf767e02640835aff,https://etherscan.io/address/0xf982046312092c5a7bd5fddcf767e02640835aff,high volume,other labeled service,
+25,0xcfb7e94d71ab3c65479dacd9d8f2159184ca17ed,https://etherscan.io/address/0xcfb7e94d71ab3c65479dacd9d8f2159184ca17ed,high volume,other labeled service,
+26,0x0003b5aa5e30e97fcc596bb5d0f3a75255e08d4e,https://etherscan.io/address/0x0003b5aa5e30e97fcc596bb5d0f3a75255e08d4e,high volume,centralized exchange,exchange
+27,0x0d0707963952f2fba59dd06f2b425ace40b492fe,https://etherscan.io/address/0x0d0707963952f2fba59dd06f2b425ace40b492fe,high volume + high frequency,centralized exchange,exchange
+28,0x652a2ade712e21b9f83672bde4462c6f8723a30b,https://etherscan.io/address/0x652a2ade712e21b9f83672bde4462c6f8723a30b,high volume,other labeled service,
+29,0xe8f6ae0ebcbbde6b695031bf247e4a892f6ae1f0,https://etherscan.io/address/0xe8f6ae0ebcbbde6b695031bf247e4a892f6ae1f0,high volume,unlabeled,
+30,0x7ed050aa9c7ed50f8677619bfa65c969cd8d82ec,https://etherscan.io/address/0x7ed050aa9c7ed50f8677619bfa65c969cd8d82ec,high volume,unlabeled,
+31,0xe67112647b7aea8b7490f27e1c75208868138df2,https://etherscan.io/address/0xe67112647b7aea8b7490f27e1c75208868138df2,high volume,unlabeled,
+32,0x14e51143b3a5de4b4ec392680010e170c458ecc8,https://etherscan.io/address/0x14e51143b3a5de4b4ec392680010e170c458ecc8,high volume,unlabeled,
+33,0x47771b72c50ab637ba93eb2f166ab99a8a209cdd,https://etherscan.io/address/0x47771b72c50ab637ba93eb2f166ab99a8a209cdd,high volume,unlabeled,
+34,0xc333e80ef2dec2805f239e3f1e810612d294f771,https://etherscan.io/address/0xc333e80ef2dec2805f239e3f1e810612d294f771,high volume,other labeled service,
+35,0x3727cfcbd85390bb11b3ff421878123adb866be8,https://etherscan.io/address/0x3727cfcbd85390bb11b3ff421878123adb866be8,high volume,centralized exchange,exchange
+36,0x77134cbc06cb00b66f4c7e623d5fdbf6777635ec,https://etherscan.io/address/0x77134cbc06cb00b66f4c7e623d5fdbf6777635ec,high volume,centralized exchange,exchange
+37,0xa9264494a92ced04747ac84fc9ca5a0b9549b491,https://etherscan.io/address/0xa9264494a92ced04747ac84fc9ca5a0b9549b491,high volume,centralized exchange,exchange
+38,0x974caa59e49682cda0ad2bbe82983419a2ecc400,https://etherscan.io/address/0x974caa59e49682cda0ad2bbe82983419a2ecc400,high volume + high frequency,centralized exchange,exchange
+39,0xf70da97812cb96acdf810712aa562db8dfa3dbef,https://etherscan.io/address/0xf70da97812cb96acdf810712aa562db8dfa3dbef,high volume + high frequency,other labeled service,
+40,0x9642b23ed1e01df1092b92641051881a322f5d4e,https://etherscan.io/address/0x9642b23ed1e01df1092b92641051881a322f5d4e,high frequency only,centralized exchange,exchange
+41,0x264bd8291fae1d75db2c5f573b07faa6715997b5,https://etherscan.io/address/0x264bd8291fae1d75db2c5f573b07faa6715997b5,high frequency only,centralized exchange,exchange
+42,0xf5bec430576ff1b82e44ddb5a1c93f6f9d0884f3,https://etherscan.io/address/0xf5bec430576ff1b82e44ddb5a1c93f6f9d0884f3,high gas bid,centralized exchange,exchange
+43,0xdadb0d80178819f2319190d340ce9a924f783711,https://etherscan.io/address/0xdadb0d80178819f2319190d340ce9a924f783711,high frequency only,other labeled service,
+44,0x4838b106fce9647bdf1e7877bf73ce8b0bad5f97,https://etherscan.io/address/0x4838b106fce9647bdf1e7877bf73ce8b0bad5f97,high frequency only,other labeled service,
+45,0xd70280cd5761ff1dd72aa8126f6cc395049a1aa9,https://etherscan.io/address/0xd70280cd5761ff1dd72aa8126f6cc395049a1aa9,high gas bid,unlabeled,
+46,0xbd9b34ccbb8db0fdecb532b1eaf5d46f5b673fe8,https://etherscan.io/address/0xbd9b34ccbb8db0fdecb532b1eaf5d46f5b673fe8,high gas bid,unlabeled,
+47,0xc385dd585bd2a9b11a10366ddd34bb663f47df3b,https://etherscan.io/address/0xc385dd585bd2a9b11a10366ddd34bb663f47df3b,high gas bid,unlabeled,
+48,0xa73258cd7b0e24d3a136c46f42bf0730c90c6dc7,https://etherscan.io/address/0xa73258cd7b0e24d3a136c46f42bf0730c90c6dc7,high gas bid,unlabeled,
+49,0xccd243591c85ac52694fb938b0eab37ff7248f36,https://etherscan.io/address/0xccd243591c85ac52694fb938b0eab37ff7248f36,high gas bid,unlabeled,
+50,0xae2fc483527b8ef99eb5d9b44875f005ba1fae13,https://etherscan.io/address/0xae2fc483527b8ef99eb5d9b44875f005ba1fae13,high gas bid,unlabeled,
+51,0x398526bc5322a5af3d34c369809222962ba1c022,https://etherscan.io/address/0x398526bc5322a5af3d34c369809222962ba1c022,high gas bid,unlabeled,
+52,0x5050f69a9786f081509234f1a7f4684b5e5b76c9,https://etherscan.io/address/0x5050f69a9786f081509234f1a7f4684b5e5b76c9,high frequency only,other labeled service,
+53,0x4baa5b44700e0d6360933ee6998c2a6f44a6f4af,https://etherscan.io/address/0x4baa5b44700e0d6360933ee6998c2a6f44a6f4af,high frequency only,other labeled service,
+54,0x05a94a8dd7eb1ba5b1114cc5ef18855a221ac317,https://etherscan.io/address/0x05a94a8dd7eb1ba5b1114cc5ef18855a221ac317,high gas bid,unlabeled,
+55,0x24f7ef98522dd61d529464f67bb3ffe96ea8afc2,https://etherscan.io/address/0x24f7ef98522dd61d529464f67bb3ffe96ea8afc2,high gas bid,unlabeled,
+56,0x83f155cfc5f0c29841ed5d0ab7e83c36753fbbf5,https://etherscan.io/address/0x83f155cfc5f0c29841ed5d0ab7e83c36753fbbf5,high gas bid,unlabeled,
+57,0xab95799727dfe3431bf4b52d2bafc6f8a6fac2c3,https://etherscan.io/address/0xab95799727dfe3431bf4b52d2bafc6f8a6fac2c3,high gas bid,unlabeled,
+58,0xdc765131f79b799826f1a80985cd23b14fa0a070,https://etherscan.io/address/0xdc765131f79b799826f1a80985cd23b14fa0a070,high gas bid,unlabeled,
+59,0xf5213a6a2f0890321712520b8048d9886c1a9900,https://etherscan.io/address/0xf5213a6a2f0890321712520b8048d9886c1a9900,high frequency only,unlabeled,
+60,0xf66e0996017b4021121a14b0ae54dd43a0e9f615,https://etherscan.io/address/0xf66e0996017b4021121a14b0ae54dd43a0e9f615,high gas bid,unlabeled,
+61,0xc5d4ec9300be6da89a3db305c415c7cd3cbb7e8e,https://etherscan.io/address/0xc5d4ec9300be6da89a3db305c415c7cd3cbb7e8e,high gas bid,unlabeled,

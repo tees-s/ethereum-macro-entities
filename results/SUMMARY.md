@@ -384,3 +384,38 @@ Temporal stability (separate DBSCAN per window, active_days dropped):
 | avg_sent_per_tx | 0.0000 | 0.0001 | 0.0948 | 0.0000 |
 | max_sent_per_tx | 0.0000 | 0.0002 | 0.1006 | 0.0000 |
 | avg_gas_price_gwei | 0.8429 | 0.7366 | 0.1100 | 0.0000 |
+
+## 7. On-chain check and Etherscan categories (S06, S06c)
+
+115 senders (DBSCAN outliers ∪ Isolation Forest outliers), read from the chain on 2026-12-16 (UTC). Account type: {'EOA': 110, 'EOA + EIP-7702 delegation': 5}.
+
+Etherscan page of each of the 61 DBSCAN outliers recorded by one author on 17/12/2026: 35 labeled, 26 unlabeled. Categories by the fixed rule in `s06c`; name tags are not redistributed.
+
+| category | n |
+|---|---|
+| centralized exchange | 22 |
+| DeFi protocol or router | 0 |
+| market maker or trading firm | 0 |
+| other labeled service | 13 |
+| unlabeled | 26 |
+
+Other labeled services by label chip (descriptive):
+
+| label chip | n |
+|---|---|
+| Deposit Address | 6 |
+| MEV Builder | 2 |
+| Bridge | 1 |
+| Phish / Hack | 1 |
+| other name tag or label | 3 |
+
+By archetype:
+
+| archetype | centralized exchange | DeFi protocol or router | market maker or trading firm | other labeled service | unlabeled |
+|---|---|---|---|---|---|
+| high frequency only | 2 | 0 | 0 | 4 | 1 |
+| high gas bid | 1 | 0 | 0 | 0 | 14 |
+| high volume | 8 | 0 | 0 | 8 | 11 |
+| high volume + high frequency | 11 | 0 | 0 | 1 | 0 |
+
+EIP-7702 delegation: 2 outliers on chain, 2 shown by Etherscan, same accounts: True.

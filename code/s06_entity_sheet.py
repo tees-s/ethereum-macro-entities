@@ -1,9 +1,10 @@
-"""S06 - Verification worksheet for flagged entities (Reviewer A: transparent
-verification protocol, all DBSCAN outliers, two annotators).
+"""S06 - On-chain facts for the flagged senders (Reviewer A: transparent verification protocol).
 
-Adds objective on-chain facts from a public RPC node (account type via
-eth_getCode, lifetime nonce) and leaves label columns for two independent
-human annotators. Nothing is labelled automatically.
+For every sender flagged by DBSCAN or Isolation Forest, reads the account type (eth_getCode) and the
+current nonce from a public RPC node and adds the Etherscan link. Nothing is labelled here: the
+Etherscan name tags of the DBSCAN outliers are recorded by hand in the sheet made by s06b and are
+categorized by the fixed rule in s06c.
+Output: results/s06_entity_verification_sheet.csv
 """
 import json, time, urllib.request
 import numpy as np, pandas as pd
@@ -49,27 +50,9 @@ def main():
                              for c in code]
     E["nonce_latest"] = [int(n, 16) if n else None for n in nonce]
     E["etherscan_url"] = [f"https://etherscan.io/address/{a}" for a in addrs]
-    for c in ["annotator1_public_label", "annotator1_category", "annotator2_public_label",
-              "annotator2_category", "agreed_category", "notes"]:
-        E[c] = ""
+    E["checked_on_utc"] = time.strftime("%Y-%m-%d", time.gmtime())       # nonce changes over time
     E = E.sort_values(["n_methods", "total_sent_eth"], ascending=[False, False]).reset_index()
     E.insert(0, "rank", range(1, len(E) + 1))
-    proto = pd.DataFrame({"Verification protocol (fill before using any label in the paper)": [
-        "1. Two annotators work independently; do not look at each other's sheet until both are done.",
-        "2. Open etherscan_url. Record the public name tag exactly as shown (e.g., 'Binance 14'); if none, write 'no public label'.",
-        "3. Category (choose one): CEX wallet | MEV/arbitrage bot | market maker | bridge/relayer | DeFi protocol operator | "
-        "token deployer/treasury | OTC/large holder | no public label - unclassified | other (explain in notes).",
-        "4. Use only evidence visible on Etherscan (name tag, contract label of the main counterparties, funding source). "
-        "Do not infer illicit activity.",
-        "5. Afterwards compute agreement (Cohen's kappa) between annotator1_category and annotator2_category; resolve "
-        "disagreements by discussion and record agreed_category.",
-        "6. Report: number checked, number with a public label, kappa, and the list of unlabeled entities "
-        "(these support or refute the 'previously unknown' wording).",
-        f"Columns from code: features computed from the dataset; account_type_now and nonce_latest from a public RPC node "
-        f"({RPC}) on {time.strftime('%Y-%m-%d')}."]})
-    with pd.ExcelWriter(f"{RESULTS}/s06_entity_verification_sheet.xlsx") as xw:
-        E.to_excel(xw, sheet_name="entities", index=False)
-        proto.to_excel(xw, sheet_name="protocol", index=False)
     E.to_csv(f"{RESULTS}/s06_entity_verification_sheet.csv", index=False)
     print(len(E), "entities;", E.account_type_now.value_counts().to_dict())
     print(E[["rank", "from_address", "flagged_by", "total_sent_eth", "tx_count", "avg_gas_price_gwei",

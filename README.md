@@ -52,7 +52,7 @@ python s01_data_integrity.py
 ...
 ```
 
-Run the scripts in the order below, because later scripts read the outputs of earlier ones. `s01` and `s06` query a public Ethereum node and need internet access. `s03`, `s03b` and `s04d` are the slowest steps. DBSCAN on all senders is computed exactly with a memory-light method (`common.DBSCANFromTree`): it cuts the single-linkage tree of the mutual-reachability graph at ε and attaches border points to their nearest core point. A standard implementation would need about 19 GB for the ε-neighborhoods. `s03` checks the method against scikit-learn's DBSCAN on random subsets, and the labels are identical (`results/s03_validation_vs_sklearn.csv`).
+Run the scripts in the order below, because later scripts read the outputs of earlier ones. `s01` and `s06` query a public Ethereum node and need internet access. `s06c` needs the recording sheet made by `s06b`, filled in by hand (see [Etherscan labels](#etherscan-labels)). `s03`, `s03b` and `s04d` are the slowest steps. DBSCAN on all senders is computed exactly with a memory-light method (`common.DBSCANFromTree`): it cuts the single-linkage tree of the mutual-reachability graph at ε and attaches border points to their nearest core point. A standard implementation would need about 19 GB for the ε-neighborhoods. `s03` checks the method against scikit-learn's DBSCAN on random subsets, and the labels are identical (`results/s03_validation_vs_sklearn.csv`).
 
 | Order | Script | What it produces | Used in the manuscript |
 |---|---|---|---|
@@ -68,17 +68,25 @@ Run the scripts in the order below, because later scripts read the outputs of ea
 | 10 | `s04d_partition_quality.py` | Silhouette, DBI and CH of each method's flagged/unflagged split | TABLE VI |
 | 11 | `s05_stability.py` | Transformations, ablation, subsampling, temporal stability | TABLE VII, Sec. III-E |
 | 12 | `s05b_graph_features.py` | Degree and PageRank features | TABLE VII |
-| 13 | `s06_entity_sheet.py` | Verification sheet of flagged senders (account type, nonce) | Sec. II-E, III-F |
-| 14 | `s07_dbcv.py` | DBCV of the reference partition | Sec. III-B |
-| 15 | `s08_profiles_figures.py` | Outliers vs. other senders | TABLE V |
-| 16 | `s10_archetypes.py` | Descriptive archetypes of the outliers | Sec. III-C, TABLE VIII |
-| 17 | `s05c_gasnorm_archetypes.py` | Archetypes kept under hourly gas-price normalization | Sec. III-E |
-| 18 | `s11_paper_figures.py` | Figures 1–5 | Figs. 1–5 |
-| 19 | `s09_summary.py` | `results/SUMMARY.md` | – |
+| 13 | `s06_entity_sheet.py` | On-chain check of the flagged senders (account type, nonce, Etherscan link) | Sec. II-E, III-F |
+| 14 | `s06b_annotator_files.py` | Recording sheet for the Etherscan labels of the 61 DBSCAN outliers (`annotation/`, not in the repository) | Sec. II-E |
+| 15 | `s07_dbcv.py` | DBCV of the reference partition | Sec. III-B |
+| 16 | `s08_profiles_figures.py` | Outliers vs. other senders | TABLE V |
+| 17 | `s10_archetypes.py` | Descriptive archetypes of the outliers | Sec. III-C, TABLE VIII |
+| 18 | `s06c_label_categories.py` | Categories of the 61 DBSCAN outliers from the recorded labels (fixed rule) | Sec. III-F, TABLE VIII |
+| 19 | `s05c_gasnorm_archetypes.py` | Archetypes kept under hourly gas-price normalization | Sec. III-E |
+| 20 | `s11_paper_figures.py` | Figures 1–5 | Figs. 1–5 |
+| 21 | `s09_summary.py` | `results/SUMMARY.md` | – |
 
 `results/s03_knn_distances.npy` is not stored in the repository because `s03` regenerates it; `s11` needs it for Fig. 3.
 
-The verification sheet with the two annotators' Etherscan labels will be added to `results/` once annotation is complete.
+## Etherscan labels
+
+`results/s06_entity_verification_sheet.csv` holds the on-chain check of the 115 senders flagged by DBSCAN or Isolation Forest: account type (eth_getCode), nonce and Etherscan link, read on 16 December 2026 (UTC).
+
+For the 61 DBSCAN outliers, one author opened each Etherscan address page on 17 December 2026 and copied the public name tag and the label chips shown into the sheet made by `s06b` (its instructions are in Thai). ENS names and Etherscan's EIP-7702 delegation indicator were kept as notes and are not counted as labels. `s06c` then assigns each outlier to one of five categories (centralized exchange; DeFi protocol or router; market maker or trading firm; other labeled service; unlabeled) with a keyword rule that was written before the recording and is given in the script. Because the categories follow mechanically from the copied text, there was one recorder and no inter-annotator agreement is computed.
+
+`results/s06_label_categories.csv` gives the address, Etherscan link, archetype and category of every outlier, and `results/s06_label_summary.json` the counts. Etherscan's terms of service do not allow its name tags to be redistributed, so the filled-in sheet is not part of the repository; the tags can be viewed through the links. Etherscan labels can change over time, and they are not ground truth for legitimate or illicit behavior.
 
 ## Notes on comments in the code
 
