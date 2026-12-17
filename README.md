@@ -43,7 +43,7 @@ To re-extract the sample, select these columns from the BigQuery table for the h
 
 ## Running the analysis
 
-Tested with Python 3.12.4 on Windows, on a 4-core machine with 8 GB of memory.
+Tested with Python 3.12.4 on Windows with 8 GB of memory.
 
 ```
 pip install -r requirements.txt
